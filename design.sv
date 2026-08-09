@@ -63,7 +63,7 @@ module reg_file(input logic clk,
   always_ff @(posedge clk) begin
     if (we && rd != 0) begin
       regs[rd] <= wdata;
-      $display("[%0t] REGFILE WRITE: rd=%0d wdata=0x%08h (dec %0d) we=%b", $time, rd, wdata, wdata, we);
+//       $display("[%0t] REGFILE WRITE: rd=%0d wdata=0x%08h (dec %0d) we=%b", $time, rd, wdata, wdata, we);
     end
   end
 endmodule
@@ -120,10 +120,10 @@ module data_mem(input logic clk,
   always_ff @(posedge clk) begin
     if (mem_write) begin
       ram[addr[31:2]] <= wdata;
-      $display("[%0t] DATA_MEM WRITE: addr_byte=%0d word_index=%0d data=%0d (0x%08h)", $time, addr, addr[31:2], wdata, wdata);
+//       $display("[%0t] DATA_MEM WRITE: addr_byte=%0d word_index=%0d data=%0d (0x%08h)", $time, addr, addr[31:2], wdata, wdata);
     end
     if (mem_read) begin
-      $display("[%0t] DATA_MEM READ : addr_byte=%0d word_index=%0d data=%0d (0x%08h)", $time, addr, addr[31:2], ram[addr[31:2]], ram[addr[31:2]]);
+//       $display("[%0t] DATA_MEM READ : addr_byte=%0d word_index=%0d data=%0d (0x%08h)", $time, addr, addr[31:2], ram[addr[31:2]], ram[addr[31:2]]);
     end
   end
 
@@ -381,10 +381,6 @@ always_ff @(posedge clk or posedge rst) begin
     wb_data       <= mem_mem_read ? mem_rdata : mem_alu_result;
     wb_rd         <= mem_rd;
     wb_reg_write  <= mem_reg_write;
-
-    $display("[%0t] WB_STAGE : mem_mem_read=%b mem_mem_write=%b mem_rd=%0d mem_reg_write=%b mem_rdata=0x%08h mem_alu_result=0x%08h | wb_data=0x%08h wb_rd=%0d wb_reg_write=%b",
-             $time, mem_mem_read, mem_mem_write, mem_rd, mem_reg_write, mem_rdata, mem_alu_result,
-             (mem_mem_read ? mem_rdata : mem_alu_result), mem_rd, mem_reg_write);
   end
 end
 
