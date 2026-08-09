@@ -11,11 +11,11 @@ module data_mem(
 
     logic [31:0] ram[0:255];
 
-    assign rdata = mem_read ? ram[addr[31:2]] : 0;
+    assign rdata = mem_read ? ram[addr[9:2]] : 0;
 
     always_ff @(posedge clk) begin
         if (mem_write)
-            ram[addr[31:2]] <= wdata;
+            ram[addr[9:2]] <= wdata;
     end
 
     initial begin

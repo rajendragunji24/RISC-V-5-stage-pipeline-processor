@@ -5,7 +5,7 @@ logic [31:0] pc, pc_next, inst;
 
 // ROM (instruction memory)
 logic [31:0] rom[0:255];
-assign inst = rom[pc[31:2]];
+assign inst = rom[pc[9:2]];
 
 // IF/ID pipeline regs
 logic [31:0] id_pc, id_inst;
@@ -109,6 +109,9 @@ always_comb begin
       id_branch   = 1;
       id_alu_ctrl = 4'b1000;        // SUB for comparison
     end
+   default: begin
+  // Unsupported opcode: retain safe default control signals
+end
   endcase
 end
 
