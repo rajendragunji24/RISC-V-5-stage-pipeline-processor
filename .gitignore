@@ -1,0 +1,13 @@
+# Verilator generated files
+obj_dir/
+
+# Simulation outputs
+*.vcd
+*.fst
+simv
+rtl_check
+
+# Temporary files
+*.core
+core
+core.*
